@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perk Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6eee2,#1b140f);--ink:light-dark(#2a1c12,#f3e7d6);--soft:light-dark(#6a5444,#bba892);--panel:light-dark(#fffaf2,#251b14);--line:light-dark(#e3d3bd,#3b2d22);--or:light-dark(#f26a1f,#dd5f1b);--track:light-dark(#efe2d0,#33271e);--done:light-dark(#b9a58e,#7d6b58)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(4vw,16px) 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+header h1{font-size:clamp(32px,5vw,44px)}
+header p{margin:0;color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,400px) minmax(0,1fr);align-items:start}.side{position:sticky;top:16px}}
+.hero{background:var(--or);color:#2a1c12;border-radius:24px;padding:22px 20px 18px}
+.hero .lab{font-size:14px;font-weight:600}
+.hero .big{font:700 clamp(52px,12vw,76px)/1 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin:6px 0 4px;white-space:nowrap}
+.hero .sub{font-size:15px}
+.due{margin-top:16px;background:#fffaf2;border-radius:16px;padding:4px 14px;color:#2a1c12}
+.due h3{font-size:15px;padding:12px 0 6px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #f0e0cb}
+.drow b{font-weight:600;font-size:15px;display:block}
+.drow span{font-size:13px;color:#6a4c36}
+.drow .when{color:#b4470c;font-weight:600}
+.mk{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:#2a1c12;color:#fffaf2;font-weight:600;font-size:14px;white-space:nowrap}
+.mk:hover{background:#4a3424}
+.none{padding:12px 0 14px;font-size:14px;color:#6a4c36}
+.year{margin-top:14px;display:grid;gap:8px}
+.year .row{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.year .row b{font:700 20px/1 "Familjen Grotesk",system-ui,sans-serif;white-space:nowrap}
+.ybar{height:10px;border-radius:5px;background:rgba(42,28,18,.18);overflow:hidden}
+.ybar i{display:block;height:100%;background:#2a1c12;border-radius:5px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools h2{font-size:26px}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--soft)}
+.tog input{width:20px;height:20px;accent-color:#f26a1f}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 16px 8px;margin-bottom:16px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 0 8px}
+.ch h3{font-size:20px}
+.ch span{font-size:13px;color:var(--soft)}
+.other{font-size:13px;color:var(--soft);padding:8px 0 6px;border-top:1px solid var(--line)}
+.perk{border-top:1px solid var(--line)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;padding:12px 0 10px;background:none;border:0;text-align:left;align-items:center}
+.ph .n{font-weight:600;font-size:15px}
+.ph .m{font-size:13px;color:var(--soft)}
+.ph .st{font-size:14px;font-weight:600;white-space:nowrap;text-align:right}
+.ph .st.open{color:light-dark(#b4470c,#ff9a5c)}
+.ph .st.done{color:var(--soft)}
+.ph .bar{grid-column:1/-1;margin-top:6px}
+.bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden;display:block}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--or)}
+.bar i.full{background:var(--done)}
+.ed{padding:4px 0 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--track);border:1px solid var(--done)}
+.dot.full{background:var(--done);border-color:var(--done)}
+.dot.part{background:var(--or);border-color:var(--or)}
+.erow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding-left:12px;min-height:44px}
+.money input{width:7.5em;border:0;background:none;padding:10px 12px 10px 4px;font-size:16px}
+.money input:focus{outline:none}
+.money:focus-within{outline:3px solid var(--or);outline-offset:1px}
+.b2{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;font-size:14px;font-weight:500}
+.b2.pri{background:var(--or);border-color:var(--or);color:#2a1c12;font-weight:600}
+.of{font-size:13px;color:var(--soft)}
+.del{margin-top:10px;background:none;border:0;padding:8px 0;font-size:13px;color:var(--soft);text-decoration:underline;min-height:36px}
+.add{background:var(--panel);border:1px dashed var(--line);border-radius:20px;padding:16px}
+.add h3{font-size:18px;margin-bottom:12px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fg label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.fg label[hidden]{display:none}
+.fg input,.fg select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
+.msg{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;color:var(--soft);margin-bottom:16px}
+.msg .b2{margin-top:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;background:#2a1c12;color:#fffaf2;padding:10px 10px 10px 18px;border-radius:999px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast button{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#f26a1f;color:#2a1c12;font-weight:600}
+.toast[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.bar i,.ybar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+</style>
+</head>
+<body>
+<!-- Claude: put the user's data in this script tag as {"cards":{...},"perks":{...}}. See SKILL.md. -->
+<script type="application/json" id="seed">{"cards":{},"perks":{}}</script>
+<div class="wrap">
+  <header>
+    <h1>Perk Tracker</h1>
+    <p id="today"></p>
+  </header>
+  <div class="grid">
+    <aside class="side">
+      <section class="hero" aria-live="polite">
+        <div class="lab">Left to use this month</div>
+        <div class="big" id="left">…</div>
+        <div class="sub" id="leftSub">Loading your perks</div>
+        <div class="due" id="due"><div class="none">Loading…</div></div>
+        <div class="year">
+          <div class="row"><span id="yLab">Credits used this year</span><b id="yUsed">…</b></div>
+          <div class="ybar"><i id="yBar" style="width:0"></i></div>
+          <div class="row"><span>Annual fees on these cards</span><b id="yFees">…</b></div>
+        </div>
+      </section>
+    </aside>
+    <main>
+      <div class="tools">
+        <h2>Cards</h2>
+        <label class="tog"><input type="checkbox" id="hideDone"> Hide perks already used</label>
+      </div>
+      <div id="cards"><div class="msg">Loading your cards…</div></div>
+      <form class="add" id="addForm" autocomplete="off">
+        <h3>Add a perk</h3>
+        <div class="fg">
+          <label>Card<select id="fCard"></select></label>
+          <label id="lNewCard" hidden>New card name<input id="fNewCard" maxlength="60"></label>
+          <label id="lNewFee" hidden>Annual fee ($)<input id="fNewFee" type="number" min="0" step="1" inputmode="decimal"></label>
+          <label>Perk<input id="fName" required maxlength="60" placeholder="Hotel credit"></label>
+          <label>Amount ($)<input id="fAmt" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+          <label>Resets<select id="fCad">
+            <option value="monthly">Every month</option>
+            <option value="quarterly">Every quarter</option>
+            <option value="semiannual">Every 6 months (Jan, Jul)</option>
+            <option value="annual">Every calendar year</option>
+            <option value="cardyear">Every card year</option>
+            <option value="every4">Every 4 years</option>
+          </select></label>
+          <label id="lAnchor" hidden>Card year starts<select id="fAnchor"></select></label>
+        </div>
+        <div style="margin-top:12px"><button class="b2 pri" type="submit">Add perk</button></div>
+        <p class="of" id="where" style="margin:12px 0 0"></p>
+      </form>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="tMsg"></span><button type="button" id="tUndo">Undo</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAY=864e5;
+const r2=n=>Math.round((+n||0)*100)/100;
+const money=n=>{n=r2(n);return '$'+(Number.isInteger(n)?n.toLocaleString('en-US'):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const md=d=>MON[d.getMonth()]+' '+d.getDate();
+const yy=y=>String(y).slice(2);
+const CAD={monthly:'Monthly',quarterly:'Quarterly',semiannual:'Every 6 months',annual:'Calendar year',cardyear:'Card year',every4:'Every 4 years'};
+const HIST={monthly:6,quarterly:4,semiannual:4,annual:3,cardyear:3,every4:1};
+
+function period(p,date){
+  const y=date.getFullYear(),m=date.getMonth(),c=p.cadence;
+  if(c==='monthly')return{key:y+'-'+String(m+1).padStart(2,'0'),start:new Date(y,m,1),end:new Date(y,m+1,0),label:MON[m]+' '+y,short:MON[m]};
+  if(c==='quarterly'){const q=Math.floor(m/3);return{key:y+'-Q'+(q+1),start:new Date(y,q*3,1),end:new Date(y,q*3+3,0),label:'Q'+(q+1)+' '+y+', '+MON[q*3]+'–'+MON[q*3+2],short:'Q'+(q+1)+' '+yy(y)}}
+  if(c==='semiannual'){const h=m<6?0:1,lb=h?'Jul–Dec':'Jan–Jun';return{key:y+'-H'+(h+1),start:new Date(y,h*6,1),end:new Date(y,h*6+6,0),label:lb+' '+y,short:lb+' '+yy(y)}}
+  if(c==='cardyear'){const a=Math.min(12,Math.max(1,+p.anchor||1))-1,sy=m>=a?y:y-1,e=new Date(sy+1,a,0);return{key:'CY'+sy,start:new Date(sy,a,1),end:e,label:MON[a]+' '+sy+' – '+MON[e.getMonth()]+' '+e.getFullYear(),short:MON[a]+' '+yy(sy)+'–'+yy(sy+1)}}
+  if(c==='every4'){const u=p.used||{};let sy=y;for(let k=y-3;k<=y;k++)if((+u[k]||0)>0)sy=k;return{key:String(sy),start:new Date(sy,0,1),end:new Date(sy+3,11,31),label:sy+'–'+(sy+3),short:sy+'–'+yy(sy+3)}}
+  return{key:String(y),start:new Date(y,0,1),end:new Date(y,11,31),label:String(y),short:String(y)};
+}
+const prevP=(p,per)=>period(p,new Date(per.start.getTime()-DAY));
+const usedIn=(p,key)=>r2((p.used||{})[key]);
+
+let SEED={};
+try{SEED=JSON.parse($('#seed').textContent||'{}')||{}}catch(e){SEED={}}
+SEED={cards:SEED.cards||{},perks:SEED.perks||{}};
+const KEY='perkTracker.v1';
+let mode='loading',db=null,S={cards:{},perks:{}},openId=null,selKey=null,readOnly=false;
+
+/* Storage: Claude's artifact database when the page has one, otherwise this browser */
+function loadLocal(){
+  let L=null;try{L=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){L=null}
+  S=L&&L.cards&&L.perks?L:JSON.parse(JSON.stringify(SEED));mode='local';render();
+}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const queue={};
+function dbw(path,fn){const prev=queue[path]||Promise.resolve();const next=prev.catch(()=>{}).then(()=>fn(db.doc(path)));queue[path]=next;return next}
+const store={
+  used:async(id,key,val)=>{const patch={};patch[key]=val;if(mode==='db')await dbw('perks/'+id,d=>d.update({used:patch}));else{S.perks[id].used=Object.assign(S.perks[id].used||{},patch);saveLocal();render()}},
+  putCard:async(id,data)=>{if(mode==='db')await dbw('cards/'+id,d=>d.set(data));else{S.cards[id]=data;saveLocal();render()}},
+  putPerk:async(id,data)=>{if(mode==='db')await dbw('perks/'+id,d=>d.set(data));else{S.perks[id]=data;saveLocal();render()}},
+  delPerk:async id=>{if(mode==='db')await dbw('perks/'+id,d=>d.delete());else{delete S.perks[id];saveLocal();render()}}
+};
+
+const toast=$('#toast');let tTimer=0,undoFn=null;
+function say(msg,undo){$('#tMsg').textContent=msg;undoFn=undo||null;$('#tUndo').hidden=!undo;toast.hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{toast.hidden=true;undoFn=null},6000)}
+$('#tUndo').addEventListener('click',()=>{if(undoFn)undoFn();toast.hidden=true;undoFn=null});
+function fail(e){if(e&&e.code==='invalid_argument'){readOnly=true;say('This tracker is view-only for you.');render()}else say("Couldn't save that. Try again.")}
+
+async function setUsed(id,key,val,undoable){
+  const p=S.perks[id];if(!p||readOnly)return;
+  const before=usedIn(p,key);val=Math.max(0,r2(val));
+  try{await store.used(id,key,val);
+    if(undoable)say(p.name+': marked used',()=>store.used(id,key,before).catch(fail));else say('Saved');
+  }catch(e){fail(e)}
+}
+
+function rows(){
+  const now=today();
+  return Object.keys(S.perks).filter(id=>S.cards[S.perks[id].card]).map(id=>{
+    const p=Object.assign({id:id},S.perks[id]),per=period(p,now),used=usedIn(p,per.key),amt=r2(p.amount),left=Math.max(0,r2(amt-used));
+    return{p:p,per:per,used:used,amt:amt,left:left,days:Math.round((per.end-now)/DAY)};
+  });
+}
+
+function render(){
+  const now=today(),y=now.getFullYear(),mEnd=new Date(y,now.getMonth()+1,0);
+  $('#today').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('#where').textContent=mode==='db'?'Saved in Claude, so it follows you across devices.':mode==='local'?'Saved in this browser only.':'';
+  if(mode==='loading')return;
+  const R=rows();
+  const open=R.filter(d=>d.left>0&&d.p.cadence!=='every4').sort((a,b)=>a.per.end-b.per.end||b.left-a.left);
+  const month=open.filter(d=>d.per.end<=mEnd);
+  const sumM=month.reduce((s,d)=>s+d.left,0);
+  const mDays=Math.round((mEnd-now)/DAY);
+  $('#left').textContent=money(sumM);
+  $('#leftSub').textContent=!R.length?'Add your cards to get started':month.length?(month.length+' perk'+(month.length>1?'s':'')+' reset '+(mDays===0?'tonight':mDays===1?'tomorrow night':'on '+md(new Date(mEnd.getTime()+DAY)))):'Everything this month is used';
+  const soon=open.filter(d=>d.days<=62);
+  $('#due').innerHTML=soon.length?'<h3>Use before it resets</h3>'+soon.map(d=>{const c=S.cards[d.p.card]||{};return '<div class="drow"><div><b>'+esc(d.p.name)+'</b><span>'+esc(c.short||c.name)+' · '+money(d.left)+' left · <span class="when">'+(d.days===0?'Ends today':'Ends '+md(d.per.end))+'</span></span></div><button class="mk" type="button" data-mark="'+esc(d.p.id)+'"'+(readOnly?' disabled':'')+'>Mark used</button></div>'}).join(''):'<div class="none">Nothing expiring in the next two months.</div>';
+  let yu=0;Object.keys(S.perks).forEach(id=>{if(!S.cards[S.perks[id].card])return;const u=S.perks[id].used||{};Object.keys(u).forEach(k=>{if(k===String(y)||k.indexOf(y+'-')===0||k==='CY'+y)yu+=+u[k]||0})});
+  const fees=Object.keys(S.cards).reduce((s,k)=>s+(+S.cards[k].fee||0),0);
+  $('#yLab').textContent='Credits used in '+y;
+  $('#yUsed').textContent=money(yu);$('#yFees').textContent=money(fees);
+  $('#yBar').style.width=fees?Math.min(100,yu/fees*100).toFixed(1)+'%':'0';
+  const hide=$('#hideDone').checked;
+  const list=Object.keys(S.cards).sort((a,b)=>(S.cards[a].order||99)-(S.cards[b].order||99));
+  let html='';
+  const seedCount=Object.keys(SEED.perks).length;
+  if(mode==='db'&&!Object.keys(S.perks).length&&seedCount)html+='<div class="msg">This tracker came with '+seedCount+' perk'+(seedCount>1?'s':'')+' ready to load.<br><button type="button" class="b2 pri" id="loadSeed">Load my cards</button></div>';
+  if(!list.length&&!html)html='<div class="msg">No cards yet. Ask Claude to set up your perk tracker, or add a perk below.</div>';
+  html+=list.map(cid=>{
+    const c=S.cards[cid];
+    const mine=R.filter(d=>d.p.card===cid).sort((a,b)=>(a.p.order||99)-(b.p.order||99)).filter(d=>!hide||d.left>0||d.p.id===openId);
+    const other=Array.isArray(c.other)&&c.other.length?'<div class="other">Also: '+c.other.map(esc).join(', ')+'</div>':'';
+    return '<section class="card"><div class="ch"><h3>'+esc(c.name)+'</h3><span>'+(c.fee!=null?money(c.fee)+' annual fee':'')+(c.renews?' · renews '+esc(c.renews):'')+'</span></div>'+(mine.map(perkRow).join('')||'<div class="other">All used for now.</div>')+other+'</section>';
+  }).join('');
+  $('#cards').innerHTML=html;
+  fillCardSelect();
+}
+function perkRow(d){
+  const p=d.p,isOpen=p.id===openId,pct=d.amt?Math.min(100,d.used/d.amt*100):0;
+  const st=d.left<=0?'<span class="st done">Used</span>':'<span class="st open">'+money(d.left)+' left</span>';
+  const meta=(CAD[p.cadence]||'')+' · '+d.per.label+' · '+money(d.amt);
+  return '<div class="perk"><button class="ph" type="button" data-open="'+esc(p.id)+'" aria-expanded="'+isOpen+'"><span class="n">'+esc(p.name)+'</span>'+st+'<span class="m">'+esc(meta)+'</span><span></span><span class="bar"><i class="'+(d.left<=0?'full':'')+'" style="width:'+pct.toFixed(1)+'%"></i></span></button>'+(isOpen?editor(d):'')+'</div>';
+}
+function editor(d){
+  const p=d.p,per=d.per,amt=d.amt,ps=[per];
+  for(let i=1;i<(HIST[p.cadence]||3);i++)ps.push(prevP(p,ps[i-1]));
+  if(!ps.some(x=>x.key===selKey))selKey=per.key;
+  const sel=ps.find(x=>x.key===selKey),u=usedIn(p,sel.key);
+  const chips=ps.map(x=>{const v=usedIn(p,x.key),cls=v>=amt&&amt>0?'full':v>0?'part':'';return '<button type="button" class="chip" data-per="'+esc(x.key)+'" aria-pressed="'+(x.key===selKey)+'"><span class="dot '+cls+'"></span>'+esc(x.key===per.key?'Now: '+x.short:x.short)+'</button>'}).join('');
+  return '<div class="ed"><div class="chips" role="group" aria-label="Period">'+chips+'</div>'+
+    '<div class="erow"><label class="money" for="amt-'+esc(p.id)+'">$<input id="amt-'+esc(p.id)+'" type="number" min="0" step="0.01" inputmode="decimal" value="'+(u||'')+'" placeholder="0" aria-label="Amount used in '+esc(sel.label)+'"></label>'+
+    '<span class="of">of '+money(amt)+' used in '+esc(sel.label)+'</span></div>'+
+    '<div class="erow" style="margin-top:10px"><button type="button" class="b2" data-fill="'+amt+'">Fully used</button><button type="button" class="b2" data-fill="0">Not used</button><button type="button" class="b2 pri" data-save="'+esc(p.id)+'"'+(readOnly?' disabled':'')+'>Save</button></div>'+
+    '<button type="button" class="del" data-del="'+esc(p.id)+'">Remove this perk</button></div>';
+}
+
+$('#hideDone').addEventListener('change',render);
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='loadSeed'){t.disabled=true;try{for(const id of Object.keys(SEED.cards))await store.putCard(id,SEED.cards[id]);for(const id of Object.keys(SEED.perks))await store.putPerk(id,SEED.perks[id]);say('Cards loaded')}catch(err){t.disabled=false;fail(err)}return}
+  if(t.dataset.mark){const p=S.perks[t.dataset.mark];if(p)setUsed(t.dataset.mark,period(p,today()).key,r2(p.amount),true)}
+  else if(t.dataset.open){openId=openId===t.dataset.open?null:t.dataset.open;selKey=null;render()}
+  else if(t.dataset.per){selKey=t.dataset.per;render()}
+  else if(t.dataset.fill!=null){const inp=t.closest('.ed').querySelector('input');inp.value=+t.dataset.fill||'';inp.focus()}
+  else if(t.dataset.save){const v=t.closest('.ed').querySelector('input').value;setUsed(t.dataset.save,selKey,+v||0,false)}
+  else if(t.dataset.del){
+    const id=t.dataset.del;
+    if(t.dataset.sure){const p=S.perks[id];if(p&&!readOnly){const copy=JSON.parse(JSON.stringify(p));try{await store.delPerk(id);openId=null;say('Removed '+p.name,()=>store.putPerk(id,copy).catch(fail))}catch(err){fail(err)}}}
+    else{t.dataset.sure='1';t.textContent='Tap again to remove'}
+  }
+});
+
+function fillCardSelect(){
+  const s=$('#fCard'),cur=s.value;
+  const opts=Object.keys(S.cards).sort((a,b)=>(S.cards[a].order||99)-(S.cards[b].order||99)).map(id=>'<option value="'+esc(id)+'">'+esc(S.cards[id].name)+'</option>').join('')+'<option value="__new">New card…</option>';
+  if(s.dataset.h!==opts){s.innerHTML=opts;s.dataset.h=opts;if(cur)s.value=cur;if(!s.value)s.selectedIndex=0;formVis()}
+}
+$('#fAnchor').innerHTML=MON.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('');
+function formVis(){const nc=$('#fCard').value==='__new';$('#lNewCard').hidden=!nc;$('#lNewFee').hidden=!nc;$('#fNewCard').required=nc;$('#lAnchor').hidden=$('#fCad').value!=='cardyear'}
+$('#fCard').addEventListener('change',formVis);$('#fCad').addEventListener('change',formVis);
+const slug=s=>(s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'item')+'-'+Math.random().toString(36).slice(2,6);
+$('#addForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(mode==='loading'||readOnly)return;
+  let card=$('#fCard').value;
+  try{
+    if(card==='__new'){const name=$('#fNewCard').value.trim();if(!name)return;card=slug(name);await store.putCard(card,{name:name,short:name,fee:+$('#fNewFee').value||0,order:Object.keys(S.cards).length+1})}
+    const name=$('#fName').value.trim(),amt=r2($('#fAmt').value);if(!name)return;
+    const data={card:card,name:name,amount:amt,cadence:$('#fCad').value,order:Object.keys(S.perks).length+1,used:{}};
+    if(data.cadence==='cardyear')data.anchor=+$('#fAnchor').value;
+    await store.putPerk(slug(name),data);
+    $('#fName').value='';$('#fAmt').value='';$('#fNewCard').value='';$('#fNewFee').value='';$('#fCard').value=card;formVis();say('Added '+name);
+  }catch(err){fail(err)}
+});
+
+render();
+(async()=>{
+  const C=window.claude;
+  if(C&&typeof C.use==='function'){try{db=await C.use('db')}catch(e){db=null}}
+  if(!db){loadLocal();return}
+  mode='db';let gotC=false,gotP=false;
+  const timer=setTimeout(()=>{if(!gotC||!gotP)$('#leftSub').textContent="Can't reach your data yet. It will appear when the connection returns."},10000);
+  const done=()=>{if(gotC&&gotP){clearTimeout(timer);render()}};
+  db.collection('cards').onSnapshot(s=>{const c={};s.docs.forEach(d=>{if(d.exists)c[d.id]=d.data()});S.cards=c;gotC=true;done()},()=>{gotC=true;done()});
+  db.collection('perks').onSnapshot(s=>{const p={};s.docs.forEach(d=>{if(d.exists)p[d.id]=JSON.parse(JSON.stringify(d.data()))});S.perks=p;gotP=true;done()},()=>{gotP=true;done()});
+})();
+}
+</script>
+</body>
+</html>
