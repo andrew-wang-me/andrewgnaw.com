@@ -1,0 +1,71 @@
+---
+name: perk-tracker
+description: Builds and updates a personal credit card perk tracker showing which card credits are still unused before they reset. Use when someone wants to track credit card perks, statement credits or benefits, or asks which credits are about to expire.
+---
+
+# Perk Tracker
+
+Build the user a private app that tracks their credit card perks: for each card, every recurring credit, how much of it is used in the current period, and what resets soon. The app is assets/tracker.html. You fill in its data; don't redesign it.
+
+## 1. Find out which cards they hold
+
+Ask which cards they have (issuer and card name) and, if they know them, each card's annual fee and renewal month. If they keep a spreadsheet or list of their cards and perks, read that instead of asking. Never ask for or store card numbers, account numbers or logins.
+
+## 2. Look up each card's current perks
+
+Card benefits change often: credits get added, renamed, split differently or discontinued. Search the web for each card's current statement credits before relying on what you remember. Prefer the issuer's own benefits page, and confirm recent changes with reputable points sites such as The Points Guy, NerdWallet or Frequent Miler.
+
+For each perk, note its name, its dollar amount per period, how it resets, and anything the user must do first (enroll, link an account, pick an airline). Perks with no dollar amount to use up, such as lounge access or hotel status, go in the card's "other" list instead.
+
+Each perk gets one of these reset types (cadence):
+
+- monthly: resets on the 1st of every month
+- quarterly: resets Jan 1, Apr 1, Jul 1 and Oct 1
+- semiannual: two halves, January–June and July–December
+- annual: the calendar year
+- cardyear: resets on the card's anniversary; also set anchor to the anniversary month number (1–12)
+- every4: once every four years, as with Global Entry or TSA PreCheck credits
+
+If a perk pays a different amount in one month (for example an extra December bonus), add the extra as its own annual perk.
+
+## 3. Find out what they've already used
+
+Ask what they've used so far this period for each credit, or read it from their records. If a finance connector is available (for example Monarch, or a bank or card account), look for the statement credits issuers post when a perk triggers. They usually name the perk or the merchant, such as "Platinum Digital Entertainment", "Dining Credit" or "Travel Credit". Fill in usage from those, and tell the user which perks you confirmed and which you couldn't see. Credits that load inside an app (Uber Cash, Lyft, DoorDash) never appear as statement credits, so ask about those.
+
+## 4. Build the data
+
+The data is one JSON object with two parts:
+
+- cards: an object keyed by card id. Each card has name, short (a short label), fee (number), renews (for example "May 12"), order (number) and, optionally, other (a list of text).
+- perks: an object keyed by perk id. Each perk has card (a card id), name, amount (dollars per period), cadence, anchor (cardyear perks only), order (number) and used.
+
+used maps a period key to the dollars used in that period. Period keys look like this:
+
+- monthly: "2026-11"
+- quarterly: "2026-Q4"
+- semiannual: "2026-H2"
+- annual: "2026"
+- cardyear: "CY2026", using the year the card year started
+- every4: "2026", using the year the credit was used
+
+Ids use lowercase letters, digits and hyphens, such as "amex-gold" or "gold-dining". Only record periods that have already started.
+
+Example:
+
+{"cards":{"amex-gold":{"name":"AmEx Gold","short":"Gold","fee":325,"renews":"Apr 30","order":1}},"perks":{"gold-dining":{"card":"amex-gold","name":"Dining credit","amount":10,"cadence":"monthly","order":1,"used":{"2026-10":10}}}}
+
+## 5. Deliver the tracker
+
+Read assets/tracker.html. Put the JSON inside the script tag with id "seed", replacing what is there. Make sure no text in the data contains the characters </ (they would end the script tag early). Change nothing else in the file.
+
+Then use the first of these that works in this session:
+
+1. You can publish an artifact page that declares a database (a db capability). Publish the page, declare the database, then write each card to cards/<card id> and each perk to perks/<perk id>. The app then saves to Claude and follows the user across devices. If you can't write the documents yourself, the app shows a "Load my cards" button that copies in the data from the seed.
+2. You can publish a page that keeps browser storage. Publish it; the app saves in that browser only. Tell the user so.
+3. Otherwise, give the user the HTML file to download and open in their web browser. It saves in that browser.
+
+Tell the user which way you set it up and how to open it again.
+
+## 6. Keeping it current
+
+When the user says they used a perk, update that perk's used amount for the current period (in the database if there is one), or remind them they can tap "Mark used" in the app. When they ask you to re-check their perks, repeat step 2 and add, change or remove perks, keeping their used history.
