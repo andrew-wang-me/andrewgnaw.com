@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Wang</title>
+<meta name="description" content="Andrew Wang, a builder and tinkerer in New York City. Projects in mushroom growing and small tech tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and personal: a maker's own site, warm and calm
+   IDEA a workshop wall and workbench where each project sits as a real object
+   PICTURE full-bleed bench: pegboard, fruiting grow bag, mister, phone running the perk tracker
+   COLOUR beige ground, workshop orange band, deep brown ink, wood bench
+   TYPE Familjen Grotesk for names and headings, Inter for text
+   LAYOUT name left and bio right over the bench; projects as wide alternating rows; phone stacks name, bio, bench */
+:root{color-scheme:light dark;--bg:light-dark(#f6eee2,#1b140f);--ink:light-dark(#2a1c12,#f3e7d6);--soft:light-dark(#6a5444,#bba892);--panel:light-dark(#ecdfcb,#271d16);--line:light-dark(#dbc8ae,#3b2d22);--or:light-dark(#f26a1f,#dd5f1b);--wood:light-dark(#8a5636,#5c3722);--wood2:light-dark(#a56c46,#74472c);--foot:light-dark(#2a1c12,#0f0b08);--cap:#f1e7d6;--gill:#d9c6a8;--capl:#fffaf0;--grain:#d7a45c;--grain2:#bf8a42;--myc:#fffcf5;--glass:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.14));--sub:#ecdcc0;--straw:#c99a52;--st:var(--ink)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+nav.band{padding-block:18px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.mark{display:flex;align-items:center;gap:10px;min-height:44px;font:700 20px/1 "Familjen Grotesk",system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.mark i{width:14px;height:14px;border-radius:50%;background:var(--or)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+nav a.l{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a.l:hover{background:var(--panel)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;padding-top:clamp(8px,2vw,28px)}
+.intro h1{font-size:clamp(60px,10.5vw,136px);font-weight:700;line-height:.92;letter-spacing:-.035em}
+.intro p{font-size:clamp(17px,1.6vw,20px);line-height:1.55;margin:0;max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.cta:hover{background:var(--or);color:#2a1c12}
+.bench{position:relative;height:clamp(260px,34vw,440px);background:var(--or);overflow:hidden}
+.bench svg{position:absolute;inset:0;width:100%;height:100%;--st:#2a1c12}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:clamp(28px,4vw,52px)}
+.sec-h h2{font-size:clamp(34px,4.2vw,52px)}
+.sec-h p{margin:0;color:var(--soft)}
+.proj{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.proj+.proj{margin-top:clamp(56px,8vw,112px)}
+.proj.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 16px;padding:0}
+.tags li{padding:4px 12px;border-radius:999px;background:var(--panel);font-size:13px;font-weight:500}
+.proj h3{font-size:clamp(32px,3.8vw,46px);margin-bottom:16px}
+.proj p{font-size:17px;margin:0 0 20px;max-width:34em}
+.pts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pts li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pts li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:50%;background:var(--or)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);padding:clamp(16px,2.6vw,30px);border-radius:22px;background:var(--panel)}
+.step svg{display:block;width:100%;aspect-ratio:1}
+.step b{display:block;margin-top:8px;font:600 17px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+.step span{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--soft)}
+.stage{display:grid;place-items:center;padding:clamp(28px,4vw,52px) 16px;border-radius:22px;background:var(--or)}
+.note{margin:10px 0 0;font-size:13px;color:var(--soft);text-align:center}
+.phone{width:min(310px,100%);padding:10px;border-radius:42px;background:#2a1c12;box-shadow:14px 16px 0 rgba(42,28,18,.22)}
+.scr{padding:12px 16px 16px;border-radius:33px;background:#fffaf2;color:#2a1c12}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:2px 10px 12px;font-size:13px;font-weight:600}
+.sb i{width:64px;height:18px;border-radius:10px;background:#2a1c12}
+.scr h4{margin:2px 0 2px;font:700 28px/1.1 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+.due{margin:0 0 10px;font-size:14px;color:#7a5a42}
+.due b{color:#c4500f}
+.perk{padding:10px 0;border-top:1px solid #eddcc6}
+.perk .top,.perk .meta{display:flex;justify-content:space-between;gap:10px}
+.perk .top{font-size:14px;font-weight:600}
+.perk .top span:last-child,.perk .meta span:last-child{white-space:nowrap}
+.perk .meta{margin:1px 0 7px;font-size:13px;color:#7a5a42}
+.perk.open .top span:last-child{color:#c4500f}
+.bar{height:6px;border-radius:3px;background:#f0e2cf;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:#f26a1f}
+.perk.done .bar i{background:#bba791}
+footer.band{background:var(--foot);color:#f3e7d6}
+footer .wrap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px}
+footer b{font:700 24px/1.1 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+footer p{margin:0;color:#cdb9a2}
+@media(min-width:761px){.proj.flip .pic{order:-1}}
+@media(max-width:760px){.intro,.proj,.proj.flip{grid-template-columns:minmax(0,1fr)}.intro{align-items:start}}
+@media(max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.grow{transform-box:fill-box;transform-origin:50% 50%;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes grow{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<nav class="band" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i>Andrew Wang</a>
+    <ul>
+      <li><a class="l" href="#mushrooms">Mushrooms</a></li>
+      <li><a class="l" href="#perk-tracker">Perk Tracker</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band" id="top" style="padding-top:0">
+  <div class="wrap intro">
+    <h1>Andrew<br>Wang</h1>
+    <div>
+      <p>I'm a builder and tinkerer based in New York City. I like making things with my hands, and building small tech tools that make my life (and hopefully other people's lives) a little bit easier.</p>
+      <a class="cta" href="#projects">See my projects <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="bench" role="img" aria-label="Illustration of a workbench with a mushroom grow bag, a spray mister and a phone showing the perk tracker">
+  <svg id="bench" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</div>
+
+<main class="band" id="projects">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Projects</h2>
+      <p>Things I'm making, by hand and in code</p>
+    </div>
+
+    <article class="proj" id="mushrooms">
+      <div>
+        <ul class="tags"><li>Hands-on</li><li>Mycology</li></ul>
+        <h3>Mushroom growing</h3>
+        <p>Growing mushrooms at home, start to finish. I make my own grain spawn from wheat and rye berries, let it colonize, then move it into bulk substrate to fruit.</p>
+        <ul class="pts">
+          <li>Grain spawn prepared from scratch</li>
+          <li>Learning how substrate choices change the grow</li>
+        </ul>
+      </div>
+      <div class="pic">
+        <div class="steps" id="steps"></div>
+      </div>
+    </article>
+
+    <article class="proj flip" id="perk-tracker">
+      <div>
+        <ul class="tags"><li>Phone app</li><li>Personal finance</li></ul>
+        <h3>Credit Card Perk Tracker</h3>
+        <p>A phone app that keeps track of the benefits and perks on the credit cards in my wallet, and checks whether I've used each one before it expires or resets.</p>
+        <ul class="pts">
+          <li>Every card's perks in one list</li>
+          <li>Shows how much of each credit has been used</li>
+          <li>Flags what's left before it resets or expires</li>
+        </ul>
+      </div>
+      <div class="pic">
+        <div class="stage">
+          <div class="phone">
+            <div class="scr">
+              <div class="sb"><span>9:41</span><i></i><span>100%</span></div>
+              <h4>Perks</h4>
+              <p class="due" id="due"></p>
+              <div id="perks"></div>
+            </div>
+          </div>
+        </div>
+        <p class="note">Sample screen with made-up cards and perks</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <b>Andrew Wang</b>
+    <p>Builder and tinkerer in New York City. © 2026</p>
+  </div>
+</footer>
+
+<script>
+{
+let s=11;
+const r=()=>(s=s*16807%2147483647)/2147483647;
+let uid=0;
+const f=n=>n.toFixed(1);
+
+const cap=(x,y,a,k)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${k})"><path d="M-3 0Q-4-14-24-20Q-28-38 0-40Q28-38 24-20Q4-14 3 0Z" fill="var(--cap)" stroke="var(--st)" stroke-width="2.4" stroke-linejoin="round"/><path d="M-20-21Q-4-15-3-2L3-2Q4-15 20-21Q10-26 0-26Q-10-26-20-21Z" fill="var(--gill)"/><path d="M-17-31Q0-40 17-31" fill="none" stroke="var(--capl)" stroke-width="3" stroke-linecap="round"/></g>`;
+
+const cluster=(x,y,dir,k,d)=>`<g class="grow" style="animation-delay:${d}s">`+
+  [[-42,.7,-5,6],[42,.68,6,7],[-16,.95,-2,1],[15,1,2,0],[0,.6,0,10]]
+  .map(([a,sc,dx,dy])=>cap(x+dx*k,y+dy*k,dir+a,sc*k)).join('')+`</g>`;
+
+const grains=(n,x0,x1,y0,y1)=>{let g='';for(let i=0;i<n;i++){const x=x0+r()*(x1-x0),y=y0+r()*(y1-y0);g+=`<ellipse cx="${f(x)}" cy="${f(y)}" rx="3.6" ry="2.2" transform="rotate(${(r()*180)|0} ${f(x)} ${f(y)})" fill="${r()<.5?'var(--grain)':'var(--grain2)'}"/>`}return g};
+const fluff=(n,x0,x1,y0,y1)=>{let g='';for(let i=0;i<n;i++)g+=`<circle cx="${f(x0+r()*(x1-x0))}" cy="${f(y0+r()*(y1-y0))}" r="${f(4+r()*6)}" fill="var(--myc)"/>`;return g};
+
+const jar=col=>{const id='c'+(++uid);return `<ellipse cx="66" cy="134" rx="40" ry="4.5" fill="#000" opacity=".14"/><clipPath id="${id}"><rect x="28" y="64" width="64" height="66" rx="11"/></clipPath><rect x="25" y="40" width="70" height="93" rx="15" fill="var(--glass)" stroke="var(--st)" stroke-width="2.5"/><g clip-path="url(#${id})">${grains(90,26,94,66,132)}${col?fluff(42,26,94,62,132):''}<rect x="78" y="40" width="20" height="96" fill="#000" opacity=".07"/></g><rect x="32" y="48" width="6" height="54" rx="3" fill="#fff" opacity=".6"/><rect x="33" y="29" width="54" height="13" rx="3" fill="var(--glass)" stroke="var(--st)" stroke-width="2.5"/><rect x="29" y="19" width="62" height="12" rx="3" fill="var(--or)" stroke="var(--st)" stroke-width="2.5"/><rect x="52" y="21.5" width="16" height="7" rx="1.5" fill="var(--myc)"/>`};
+
+const BAG="M30 132L30 62Q30 52 40 48L52 42L50 28L70 28L68 42L80 48Q90 52 90 62L90 132Z";
+const bag=(fruit,d=0)=>{const id='c'+(++uid);let sp='';for(let i=0;i<70;i++){const x=32+r()*56,y=46+r()*86,a=r()*Math.PI;sp+=`<path d="M${f(x)} ${f(y)}l${f(Math.cos(a)*5)} ${f(Math.sin(a)*5)}" stroke="var(--straw)" stroke-width="1.6" stroke-linecap="round"/>`}
+  return `<ellipse cx="64" cy="134" rx="38" ry="4.5" fill="#000" opacity=".14"/><clipPath id="${id}"><path d="${BAG}"/></clipPath><path d="${BAG}" fill="var(--sub)"/><g clip-path="url(#${id})">${sp}${fruit?fluff(26,28,92,50,132):''}<rect x="76" y="30" width="20" height="106" fill="#000" opacity=".08"/></g><path d="${BAG}" fill="none" stroke="var(--st)" stroke-width="2.5" stroke-linejoin="round"/><rect x="47" y="33" width="26" height="6" rx="2" fill="var(--or)" stroke="var(--st)" stroke-width="2"/>${fruit?`<path d="M89 74v16M31 92v12" stroke="var(--st)" stroke-width="2.5" stroke-linecap="round"/>`+cluster(90,82,72,.85,d)+cluster(30,98,-72,.7,d+.25):''}`};
+
+/* workbench scene */
+let ruler='<rect x="150" y="56" width="30" height="190" rx="4" fill="#ffe3c2" stroke="#2a1c12" stroke-width="3"/><circle cx="165" cy="70" r="5" fill="#2a1c12"/>';
+for(let i=0;i<16;i++)ruler+=`<path d="M150 ${86+i*10}h${i%2?8:14}" stroke="#2a1c12" stroke-width="2"/>`;
+const coil='<path d="M1015 52v26" stroke="#2a1c12" stroke-width="4" stroke-linecap="round"/><circle cx="1015" cy="112" r="32" fill="none" stroke="#ffe3c2" stroke-width="14"/><circle cx="1015" cy="112" r="32" fill="none" stroke="#2a1c12" stroke-width="14" stroke-dasharray="2 7" opacity=".25"/><circle cx="1015" cy="112" r="39" fill="none" stroke="#2a1c12" stroke-width="2.5"/><circle cx="1015" cy="112" r="25" fill="none" stroke="#2a1c12" stroke-width="2.5"/>';
+const spray='<ellipse cx="306" cy="336" rx="46" ry="5" fill="#000" opacity=".16"/><rect x="266" y="238" width="66" height="96" rx="12" fill="var(--sub)" stroke="#2a1c12" stroke-width="3"/><rect x="267.5" y="268" width="63" height="30" fill="#fff" opacity=".55"/><rect x="314" y="246" width="12" height="84" rx="6" fill="#000" opacity=".08"/><rect x="285" y="212" width="28" height="28" rx="3" fill="#2a1c12"/><path d="M276 214V196Q276 188 284 188H326L342 200H304V214Z" fill="#2a1c12"/><path d="M297 214q-3 16 6 24" fill="none" stroke="#2a1c12" stroke-width="5" stroke-linecap="round"/>';
+let rows='';
+[[.9,1],[0,0],[.6,0],[1,1],[.2,0]].forEach(([p,done],i)=>{const y=176+i*30;rows+=`<rect x="738" y="${y}" width="${40+(i*23)%34}" height="6" rx="3" fill="#2a1c12" opacity=".75"/><rect x="738" y="${y+11}" width="96" height="6" rx="3" fill="#f0e2cf"/><rect x="738" y="${y+11}" width="${f(Math.max(6,96*p))}" height="6" rx="3" fill="${done?'#bba791':'#f26a1f'}"/>`});
+const phone=`<ellipse cx="806" cy="336" rx="72" ry="6" fill="#000" opacity=".18"/><rect x="722" y="128" width="132" height="206" rx="20" fill="#2a1c12"/><rect x="729" y="136" width="118" height="190" rx="14" fill="#fffaf2"/><rect x="768" y="141" width="40" height="7" rx="3.5" fill="#2a1c12"/><rect x="738" y="154" width="54" height="11" rx="3" fill="#2a1c12"/>${rows}`;
+const pencil='<g transform="rotate(-5 980 360)"><rect x="892" y="352" width="150" height="14" rx="2" fill="#ffe3c2" stroke="#2a1c12" stroke-width="2.5"/><path d="M896 359h144" stroke="#2a1c12" stroke-width="1.5" opacity=".3"/><path d="M1042 352l24 7-24 7z" fill="#f6d2a8" stroke="#2a1c12" stroke-width="2.5" stroke-linejoin="round"/><rect x="878" y="352" width="16" height="14" rx="2" fill="#2a1c12"/></g>';
+document.getElementById('bench').innerHTML=`<defs><pattern id="peg" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="17" r="3.2" fill="#000" opacity=".14"/></pattern><linearGradient id="lite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="420" fill="var(--or)"/><rect width="1200" height="332" fill="url(#lite)"/><rect width="1200" height="332" fill="url(#peg)"/>${ruler}${coil}<rect y="332" width="1200" height="50" fill="var(--wood2)"/><rect y="382" width="1200" height="38" fill="var(--wood)"/><rect y="332" width="1200" height="3" fill="#fff" opacity=".2"/><rect y="382" width="1200" height="3" fill="#000" opacity=".15"/>${spray}<g transform="translate(400 70) scale(2)">${bag(1,.2)}</g>${phone}${pencil}`;
+
+/* mushroom process */
+const steps=[["Grain spawn","Wheat or rye berries, hydrated and sterilized",()=>jar(0)],["Colonize","Mycelium spreads through the grain",()=>jar(1)],["Substrate","Spawn mixed into a bag of bulk substrate",()=>bag(0)],["Fruit","Clusters form and are ready to harvest",()=>bag(1,.4)]];
+document.getElementById('steps').innerHTML=steps.map(([t,d,g])=>`<div class="step"><svg viewBox="-10 0 140 140" aria-hidden="true">${g()}</svg><b>${t}</b><span>${d}</span></div>`).join('');
+
+/* perk tracker sample */
+const perks=[["Dining credit","Everyday card",10,10,"monthly","Resets Dec 1"],["Rideshare credit","Travel card",15,0,"monthly","Resets Dec 1"],["Airline fee credit","Travel card",200,120,"yearly","Resets Jan 1"],["Hotel credit","Travel card",50,0,"every 6 months","Expires Dec 31"],["Streaming credit","Everyday card",7,7,"monthly","Resets Dec 1"]];
+const open=perks.filter(p=>p[3]<p[2]).length;
+document.getElementById('due').innerHTML=`<b>${open} perks</b> to use before they reset`;
+document.getElementById('perks').innerHTML=perks.map(([n,c,tot,used,per,when])=>{const done=used>=tot;return `<div class="perk ${done?'done':'open'}"><div class="top"><span>${n}</span><span>${done?'Used':'$'+(tot-used)+' left'}</span></div><div class="meta"><span>${c}, ${per}</span><span>${when}</span></div><div class="bar"><i style="width:${Math.round(used/tot*100)}%"></i></div></div>`}).join('');
+}
+</script>
+</body>
+</html>
