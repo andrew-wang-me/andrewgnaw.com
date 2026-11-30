@@ -85,13 +85,20 @@ header p{margin:0;color:var(--soft);font-size:14px}
 .toast button{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#f26a1f;color:#2a1c12;font-weight:600}
 .toast[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.bar i,.ybar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+.getlink{color:var(--ink);font-weight:600;font-size:13px}
+.get{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.get h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.get p{margin:0 0 16px;max-width:36em}
+.get ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.get .of{grid-column:1/-1;margin:0}
+@media(max-width:760px){.get{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <a class="back" href="../">← Andrew Wang</a>
-    <div class="demo"><span>Demo with made-up cards. Changes save only in your browser.</span><button type="button" id="reset">Reset demo</button></div>
+    <div class="demo"><span>Demo with made-up cards. Changes save only in your browser.</span><button type="button" id="reset">Reset demo</button><a class="getlink" href="#get">Add it to your Claude</a></div>
   </div>
   <header>
     <h1>Perk Tracker</h1>
@@ -119,6 +126,20 @@ header p{margin:0;color:var(--soft);font-size:14px}
       <div id="cards"></div>
     </main>
   </div>
+  <section class="get" id="get" aria-labelledby="getH">
+    <div>
+      <h2 id="getH">Get your own Perk Tracker in Claude</h2>
+      <p>Download the Perk Tracker skill and add it to your Claude. Claude will ask which cards you have, look up their current perks, and build you a private tracker like this one.</p>
+      <button type="button" class="b2 pri" id="dl">Download the skill (.zip)</button>
+      <p class="of" id="dlMsg" role="status" style="margin:10px 0 0"></p>
+    </div>
+    <ol>
+      <li>In Claude, open Customize, then Skills.</li>
+      <li>Click +, then Create skill, then Upload a skill, and choose the zip you downloaded.</li>
+      <li>Start a new chat and say: Set up my perk tracker.</li>
+    </ol>
+    <p class="of">Skills need code execution (Create and edit files) turned on in Claude's settings. Your card data stays in your own Claude account.</p>
+  </section>
 </div>
 <div class="toast" id="toast" role="status" hidden><span id="tMsg"></span><button type="button" id="tUndo">Undo</button></div>
 
@@ -259,6 +280,36 @@ document.addEventListener('click',e=>{
   else if(t.dataset.per){selKey=t.dataset.per;render()}
   else if(t.dataset.fill!=null){const inp=t.closest('.ed').querySelector('input');inp.value=+t.dataset.fill||'';inp.focus()}
   else if(t.dataset.save){const v=t.closest('.ed').querySelector('input').value;setUsed(t.dataset.save,selKey,+v||0,false)}
+});
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;
+  files.forEach(f=>{
+    const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,dir=f.name.endsWith('/');
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(38,dir?16:0,true);c.setUint32(42,off,true);
+    central.push(new Uint8Array(c.buffer),nm);
+    off+=30+nm.length+sz;
+  });
+  const cs=central.reduce((s,a)=>s+a.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(central,[new Uint8Array(e.buffer)]),{type:'application/zip'});
+}
+$('#dl').addEventListener('click',async()=>{
+  const msg=$('#dlMsg'),btn=$('#dl');msg.textContent='Preparing the download…';btn.disabled=true;
+  try{
+    const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer()}).then(b=>new Uint8Array(b));
+    const none=new Uint8Array(0);
+    const blob=makeZip([{name:'perk-tracker/',data:none},{name:'perk-tracker/SKILL.md',data:await get('skill/SKILL.txt')},{name:'perk-tracker/assets/',data:none},{name:'perk-tracker/assets/tracker.html',data:await get('skill/tracker.html')}]);
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='perk-tracker.zip';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    msg.textContent='Downloaded perk-tracker.zip. Upload it in Claude under Customize, then Skills.';
+  }catch(err){msg.textContent="Couldn't build the download. Refresh the page and try again."}
+  btn.disabled=false;
 });
 render();
 }
