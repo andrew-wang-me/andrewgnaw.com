@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My childhood home, in LEGO</title>
+<meta name="description" content="Andrew Wang's LEGO model of the Tudor house he grew up in: a 3D mock-up, step-by-step building instructions and a Pick a Brick parts list.">
+<meta property="og:title" content="My childhood home, in LEGO">
+<meta property="og:description" content="A 400-piece LEGO model of the house I grew up in, with a 3D mock-up, 27 building steps and a one-click Pick a Brick order list.">
+<meta property="og:image" content="https://brownbone.com/lego-house/preview.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6eee2,#1b140f);--ink:light-dark(#2a1c12,#f3e7d6);--soft:light-dark(#6a5444,#bba892);--panel:light-dark(#fffaf2,#251b14);--line:light-dark(#e3d3bd,#3b2d22);--or:light-dark(#f26a1f,#dd5f1b);--chip:light-dark(#f6eee2,#1b140f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,16px) 64px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.back:hover{color:var(--or)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px clamp(24px,5vw,64px);align-items:end;margin:12px 0 24px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 16px;padding:0}
+.tags li{padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:500}
+h1{font-size:clamp(40px,6vw,64px)}
+.lede{font-size:clamp(17px,1.6vw,19px);margin:0;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0;border-top:1px solid var(--line)}
+.facts div{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--soft)}.facts dd{margin:0;font:600 20px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.modes button,.views button,.nav button,.dl{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.modes button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stagewrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-radius:24px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+#stage{position:relative;height:clamp(420px,64vh,700px);background:linear-gradient(180deg,#ff8a45,var(--or) 70%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:#2a1c12;opacity:.8;pointer-events:none}
+.views{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.views button{min-height:36px;padding:0 12px;font-size:14px;background:#fffaf2;color:#2a1c12;border:0}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#2a1c12;font-weight:600;text-align:center;padding:20px}
+aside{border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px;max-height:clamp(420px,64vh,700px);overflow:auto}
+#p-steps{display:flex;flex-direction:column;gap:12px}#p-steps[hidden]{display:none}
+.stepno{display:flex;align-items:baseline;gap:8px}
+.stepno .n{font:700 52px/1 "Familjen Grotesk",system-ui,sans-serif;color:var(--or)}
+.stepno .of{color:var(--soft)}
+#stitle{font:600 20px/1.25 "Familjen Grotesk",system-ui,sans-serif}
+.callout{border:2px solid var(--ink);border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px 8px;background:var(--chip)}
+.callout figure{margin:0;text-align:center;font-size:13px}
+.callout img{width:56px;height:56px;display:block;margin:0 auto}
+.callout figcaption{font-weight:600}
+.callout small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.nav{display:flex;gap:8px}.nav button{flex:1}
+.nav .primary,.primary{background:var(--or);color:#2a1c12;border-color:var(--or)}
+input[type=range]{width:100%;accent-color:var(--or);height:28px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft)}
+label.chk input{width:20px;height:20px;accent-color:var(--or)}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.summary dt{color:var(--soft)}.summary dd{margin:0;font-weight:600;text-align:right}
+section.band{margin-top:clamp(48px,7vw,88px)}
+section.band h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.sub{color:var(--soft);max-width:70ch;margin:0 0 20px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--soft);border-bottom:2px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:middle}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td img{width:44px;height:44px;display:block}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #0003;vertical-align:-2px;margin-right:6px}
+tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:12px}
+.card ol{padding-left:20px;margin:0}.card li{margin-bottom:6px}
+.big{font:700 44px/1 "Familjen Grotesk",system-ui,sans-serif}
+.card .of{font-size:13px;color:var(--soft);margin:0}
+.dl{width:100%}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.notes h3{font-size:19px;margin-bottom:6px}.notes p{margin:0;color:var(--soft)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:900px){.top,.order{grid-template-columns:minmax(0,1fr)}.stagewrap{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none}}
+@media(max-width:600px){#stage{height:380px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tfoot td::before{content:none}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Andrew Wang</a>
+  <div class="top">
+    <div>
+      <ul class="tags"><li>Hands-on</li><li>LEGO</li><li>3D</li></ul>
+      <h1>My childhood home, in LEGO</h1>
+      <p class="lede">The tan-brick Tudor in Columbus, Indiana where I grew up, rebuilt as a LEGO model. I worked from the old real-estate listing photos and aerial views. A small script placed every brick and checked that the model actually stands up, and every part can be ordered from LEGO's Pick a Brick store.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Pieces</dt><dd><span id="f-pieces">400</span> + baseplate</dd></div>
+      <div><dt>Building steps</dt><dd id="f-steps">27</dd></div>
+      <div><dt>Pick a Brick cost</dt><dd>about <span id="f-cost">$61</span></dd></div>
+      <div><dt>Size</dt><dd>25.6 cm square</dd></div>
+    </dl>
+  </div>
+
+  <div class="modes" role="group" aria-label="View">
+    <button id="m-model" class="on">Finished model</button>
+    <button id="m-steps">Build it step by step</button>
+  </div>
+  <div class="stagewrap">
+    <div id="stage">
+      <div id="msg">Loading the 3D model…</div>
+      <div class="views" aria-label="Camera">
+        <button data-v="front">Front</button><button data-v="side">Garage side</button><button data-v="back">Back</button><button data-v="top">Top</button>
+      </div>
+      <div class="hint">Drag to turn · scroll or pinch to zoom · right-drag to pan</div>
+    </div>
+    <aside id="panel">
+      <div id="p-model" class="summary">
+        <div class="stepno"><span class="n" style="font-size:36px">The house</span></div>
+        <p style="margin:6px 0 12px;color:var(--soft)">The big front chimney, the half-timbered glass wall, the bay-window gable with its corner windows, the long garage wing, and out back the curved-glass sunroom, the deck and the pool with its diving board.</p>
+        <dl>
+          <dt>Pieces</dt><dd id="s-pieces">400 + baseplate</dd>
+          <dt>Different parts</dt><dd id="s-lines">45</dd>
+          <dt>Pick a Brick total</dt><dd id="s-cost">$60.71</dd>
+          <dt>Footprint</dt><dd>32 × 32 studs</dd>
+          <dt>Scale</dt><dd>1 stud ≈ 1.2 m</dd>
+        </dl>
+        <button class="primary" id="start" style="margin-top:16px;width:100%;min-height:48px;border-radius:999px;border:0;font-weight:600">Start building →</button>
+      </div>
+      <div id="p-steps" hidden>
+        <div class="stepno"><span class="n" id="sn">1</span><span class="of" id="sof">of 27</span></div>
+        <div id="stitle"></div>
+        <div class="callout" id="callout" aria-label="Parts for this step"></div>
+        <div class="nav"><button id="prev">← Back</button><button id="next" class="primary">Next →</button></div>
+        <input type="range" id="slider" min="1" max="27" value="1" aria-label="Step">
+        <label class="chk"><input type="checkbox" id="fade" checked> Fade earlier steps</label>
+      </div>
+    </aside>
+  </div>
+
+  <section class="band" id="order" aria-labelledby="orderH">
+    <h2 id="orderH">Order the bricks</h2>
+    <p class="sub">Every part below is sold on LEGO Pick a Brick in the colour shown. I checked availability and prices on December 1, 2026, and they can change.</p>
+    <div class="order">
+      <div class="scroll">
+        <table class="stack" id="bom">
+          <thead><tr><th></th><th>Part</th><th>Colour</th><th>Element ID</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Subtotal</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><td></td><td>Total</td><td></td><td></td><td class="num" id="t-qty"></td><td></td><td class="num" id="t-cost"></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="card">
+        <div><div class="big" id="c-cost">$60.71</div><p class="of">before tax and shipping</p></div>
+        <a class="dl primary" href="pick-a-brick-order.csv" download>Download the order list (.csv)</a>
+        <ol>
+          <li>Open <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick">LEGO Pick a Brick</a>.</li>
+          <li>Choose <b>Upload a list</b> and pick the CSV.</li>
+          <li>Check the bag. It should have <span id="c-lines">45</span> lines and <span id="c-qty">401</span> pieces.</li>
+        </ol>
+        <a class="dl" href="childhood-home.ldr" download>Download the 3D model (.ldr)</a>
+        <button class="dl" id="copy">Copy the list as text</button>
+        <p class="of">The .ldr file opens in BrickLink Studio (free), which can print LEGO-style instructions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="notesH">
+    <h2 id="notesH">How it was made</h2>
+    <div class="notes">
+      <div><h3>From photos to bricks</h3><p>I traced the wings, roof ridges, windows and pool from the listing photos and Google's 3D aerial view. Then I wrote the house down as a list of wings, walls and roofs, and a script turned that list into real parts. It staggers the brick joints, builds the roof slopes and valleys, and adds hidden supports wherever a roof piece would otherwise float.</p></div>
+      <div><h3>Checked before ordering</h3><p>Another script rechecks the finished model. It makes sure no two bricks overlap and every piece connects down to the baseplate, and that the order list matches the model exactly.</p></div>
+      <div><h3>Swaps for Pick a Brick</h3><p>Some parts aren't sold in every colour. The roof ridges use 2×2 ridge pieces, the skylights are white, and the sunroom's curved glass roof is light grey with brown ends.</p></div>
+      <div><h3>Scale</h3><p>One stud is about 1.2 m (4 ft). That keeps the whole lot on a single 32×32 baseplate, so the trim and shrubs are simplified.</p></div>
+    </div>
+  </section>
+  <footer>Andrew Wang · Built with Claude · Part shapes from the LDraw parts library</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+ const $ = s => document.querySelector(s);
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money = v => '$' + v.toFixed(2);
+ window.__app = { thumbs: {}, onThumb: [] };
+ fetch('model.json').then(r => r.json()).then(M => {
+  window.__app.M = M;
+  const rows = M.bom;
+  const total = rows.reduce((a, r) => a + r.qty * r.price, 0), qty = rows.reduce((a, r) => a + r.qty, 0);
+  $('#bom tbody').innerHTML = rows.map(r => {
+   const c = M.colors[r.ldcolor] || {hex:'#888'};
+   return `<tr><td><img alt="" data-k="${esc(r.part + '|' + r.ldcolor)}"></td><td>${esc(r.name)}</td><td><span class="sw" style="background:${esc(c.hex)}"></span>${esc(r.color)}</td><td><code>${esc(r.element)}</code></td><td class="num">${r.qty}</td><td class="num">${money(r.price)}</td><td class="num">${money(r.qty * r.price)}</td></tr>`;
+  }).join('');
+  $('#t-qty').textContent = qty; $('#t-cost').textContent = money(total); $('#c-lines').textContent = rows.length; $('#c-qty').textContent = qty;
+  ['#c-cost', '#s-cost'].forEach(s => $(s).textContent = money(total));
+  $('#f-cost').textContent = '$' + Math.round(total);
+  $('#f-pieces').textContent = M.pieces.length; $('#s-pieces').textContent = M.pieces.length + ' + baseplate';
+  $('#s-lines').textContent = rows.length; $('#f-steps').textContent = M.steps.length;
+  const csv = 'elementId,quantity\n' + rows.map(r => r.element + ',' + r.qty).join('\n');
+  $('#copy').addEventListener('click', async () => {
+   try { await navigator.clipboard.writeText(csv); toast('Copied ' + rows.length + ' lines'); } catch (e) { toast('Copy was blocked. Use the CSV file instead.'); }
+  });
+  window.__app.onThumb.push((k, url) => document.querySelectorAll(`img[data-k="${CSS.escape(k)}"]`).forEach(i => i.src = url));
+  window.dispatchEvent(new Event('model-ready'));
+ }).catch(e => { $('#msg').textContent = 'Could not load the model data.'; });
+ function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
+ window.__toast = toast;
+}
+</script>
+<script type="module">
+let THREE, OrbitControls, toCreasedNormals;
+const $ = s => document.querySelector(s);
+const msg = $('#msg');
+try {
+  THREE = await import('three');
+  ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+  ({ toCreasedNormals } = await import('three/addons/utils/BufferGeometryUtils.js'));
+} catch (e) { msg.textContent = 'The 3D viewer could not load here. The parts list below still works.'; throw e; }
+
+const ready = window.__app.M ? Promise.resolve() : new Promise(r => window.addEventListener('model-ready', r, { once: true }));
+await ready;
+const M = window.__app.M;
+const thumbs = window.__app.thumbs;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- geometry
+function dec(b64, T) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new T(u.buffer); }
+const GEO = {}, EDGE = {};
+for (const [part, m] of Object.entries(M.mesh)) {
+  const v = dec(m.v, Int16Array), pos = new Float32Array(v.length);
+  for (let i = 0; i < v.length; i++) pos[i] = v[i] / 10;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setIndex(new THREE.BufferAttribute(dec(m.i, Uint16Array), 1));
+  GEO[part] = toCreasedNormals(g, Math.PI / 5);
+  const e = new THREE.BufferGeometry();
+  e.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  e.setIndex(new THREE.BufferAttribute(dec(m.l, Uint16Array), 1));
+  EDGE[part] = e;
+}
+// baseplate: plate + instanced studs (cheaper than the full LDraw mesh)
+const stud = new THREE.CylinderGeometry(6, 6, 4, 14); stud.translate(0, -2, 0);
+
+// ---------- materials
+const MAT = {}, DIM = {}, LMAT = {}, LDIM = {};
+const white = new THREE.Color('#ffffff');
+function mats(code) {
+  if (MAT[code]) return;
+  const c = M.colors[code], col = new THREE.Color(c.hex), trans = c.alpha < 255;
+  const base = { color: col, roughness: 0.42, metalness: 0, side: THREE.DoubleSide, transparent: trans, opacity: trans ? 0.55 : 1, depthWrite: !trans };
+  MAT[code] = new THREE.MeshStandardMaterial(base);
+  DIM[code] = new THREE.MeshStandardMaterial({ ...base, color: col.clone().lerp(white, 0.55) });
+  const lum = 0.299 * col.r + 0.587 * col.g + 0.114 * col.b;
+  const ec = lum < 0.12 ? col.clone().lerp(white, 0.35) : col.clone().multiplyScalar(0.45);
+  LMAT[code] = new THREE.LineBasicMaterial({ color: ec, transparent: true, opacity: 0.8 });
+  LDIM[code] = new THREE.LineBasicMaterial({ color: ec.clone().lerp(white, 0.6), transparent: true, opacity: 0.5 });
+}
+
+// ---------- scene
+const stage = $('#stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 500);
+scene.add(new THREE.HemisphereLight(0xe8f1ff, 0x5d6b4a, 1.25));
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.4);
+sun.position.set(-18, 30, 22); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 90 });
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03; scene.add(sun);
+const root = new THREE.Group(); root.rotation.x = Math.PI; root.scale.setScalar(1 / 20); scene.add(root);
+
+// baseplate (LDraw code 2)
+mats(2);
+const plate = new THREE.Mesh(new THREE.BoxGeometry(640, 4, 640).translate(0, 2, 0), MAT[2]);
+plate.receiveShadow = true; root.add(plate);
+const studs = new THREE.InstancedMesh(stud, MAT[2], 1024); studs.receiveShadow = true; studs.castShadow = true;
+{ const m = new THREE.Matrix4(); let i = 0; for (let x = 0; x < 32; x++) for (let z = 0; z < 32; z++) { m.makeTranslation(-310 + 20 * x, 0, -310 + 20 * z); studs.setMatrixAt(i++, m); } }
+root.add(studs);
+
+// pieces
+const P = M.pieces.map((r, idx) => {
+  const [part, code] = r; mats(code);
+  const m = new THREE.Matrix4().set(r[2], r[3], r[4], r[11], r[5], r[6], r[7], r[12], r[8], r[9], r[10], r[13], 0, 0, 0, 1);
+  const mesh = new THREE.Mesh(GEO[part], MAT[code]); mesh.matrixAutoUpdate = false; mesh.matrix.copy(m);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  const line = new THREE.LineSegments(EDGE[part], LMAT[code]); line.matrixAutoUpdate = false; line.matrix.copy(m);
+  root.add(mesh); root.add(line);
+  return { part, code, step: r[14], mesh, line, base: m.clone(), t: 1 };
+});
+const NSTEP = M.steps.length;
+
+// bounds & camera
+root.updateMatrixWorld(true);
+const box = new THREE.Box3(); P.forEach(p => box.expandByObject(p.mesh));
+const center = box.getCenter(new THREE.Vector3()); center.y = 2.2;
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.target.copy(center); controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 8; controls.maxDistance = 120;
+const VIEWS = { front: [-24, 30, 54], side: [64, 26, 52], back: [200, 34, 54], top: [0, 82, 60] };
+let anim = null;
+function view(name, instant) {
+  const [az, el, d] = VIEWS[name], a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
+  const to = new THREE.Vector3(center.x + d * Math.cos(e) * Math.sin(a), center.y + d * Math.sin(e), center.z + d * Math.cos(e) * Math.cos(a));
+  if (instant || reduce) { camera.position.copy(to); controls.target.copy(center); return; }
+  anim = { from: camera.position.clone(), to, tf: controls.target.clone(), t0: performance.now() };
+}
+document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => view(b.dataset.v)));
+
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(stage); resize(); view('front', true);
+msg.remove();
+
+// ---------- steps
+let mode = 'model', cur = 0, fade = true;
+function apply(prev) {
+  P.forEach(p => {
+    const vis = mode === 'model' || p.step <= cur;
+    p.mesh.visible = p.line.visible = vis;
+    const dim = mode === 'steps' && fade && p.step < cur;
+    p.mesh.material = dim ? DIM[p.code] : MAT[p.code];
+    p.line.material = dim ? LDIM[p.code] : LMAT[p.code];
+    p.t = 1;
+    if (mode === 'steps' && p.step === cur && prev === cur - 1 && !reduce) p.t = 0;
+  });
+  if (mode === 'steps') {
+    const s = M.steps[cur];
+    $('#sn').textContent = cur + 1; $('#sof').textContent = 'of ' + NSTEP; $('#stitle').textContent = s.title;
+    $('#slider').value = cur + 1; $('#prev').disabled = cur === 0; $('#next').textContent = cur === NSTEP - 1 ? 'Done ✓' : 'Next →';
+    const g = {}; P.filter(p => p.step === cur).forEach(p => { const k = p.part + '|' + p.code; g[k] = (g[k] || 0) + 1; });
+    const bom = Object.fromEntries(M.bom.map(r => [r.part + '|' + r.ldcolor, r]));
+    $('#callout').innerHTML = Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, n]) => {
+      const r = bom[k] || { name: k, color: '' };
+      return `<figure><img alt="${(r.sname || r.name).replace(/"/g, '')}" data-k="${k}" src="${thumbs[k] || ''}"><figcaption>${n}×<small>${(r.sname || r.name).replace(/</g, '')}</small><small>${(r.scol || r.color).replace(/</g, '')}</small></figcaption></figure>`;
+    }).join('');
+    const backish = /pool|sunroom/i.test(s.title);
+    if (backish && lastView !== 'back') { view('back'); lastView = 'back'; }
+    else if (!backish && lastView === 'back') { view('front'); lastView = 'front'; }
+  }
+}
+let lastView = 'front';
+function setMode(m) {
+  mode = m; $('#m-model').classList.toggle('on', m === 'model'); $('#m-steps').classList.toggle('on', m === 'steps');
+  $('#p-model').hidden = m !== 'model'; $('#p-steps').hidden = m !== 'steps';
+  if (m === 'model') { lastView = 'front'; view('front'); }
+  apply(-1);
+}
+$('#m-model').onclick = () => setMode('model');
+$('#m-steps').onclick = () => setMode('steps');
+$('#start').onclick = () => { cur = 0; setMode('steps'); };
+$('#prev').onclick = () => { if (cur > 0) { cur--; apply(cur + 1); } };
+$('#next').onclick = () => { if (cur < NSTEP - 1) { cur++; apply(cur - 1); } else setMode('model'); };
+$('#slider').max = NSTEP; $('#slider').oninput = e => { const p = cur; cur = +e.target.value - 1; apply(p); };
+$('#fade').onchange = e => { fade = e.target.checked; apply(-1); };
+addEventListener('keydown', e => {
+  if (mode !== 'steps' || e.target.matches('input,textarea')) return;
+  if (e.key === 'ArrowRight') $('#next').click(); if (e.key === 'ArrowLeft') $('#prev').click();
+});
+
+// ---------- loop
+const tmp = new THREE.Matrix4(), lift = new THREE.Matrix4();
+function tick(now) {
+  if (anim) {
+    const k = Math.min(1, (now - anim.t0) / 650), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    camera.position.lerpVectors(anim.from, anim.to, e); controls.target.lerpVectors(anim.tf, center, e);
+    if (k === 1) anim = null;
+  }
+  for (const p of P) if (p.t < 1) {
+    p.t = Math.min(1, p.t + 0.06); const y = -60 * (1 - p.t) ** 3;
+    lift.makeTranslation(0, y, 0); tmp.multiplyMatrices(lift, p.base);
+    p.mesh.matrix.copy(tmp); p.line.matrix.copy(tmp);
+  }
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+apply(-1);
+
+// ---------- part thumbnails (rendered once, offscreen)
+const tr = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+tr.setSize(128, 128, false); tr.toneMapping = THREE.ACESFilmicToneMapping;
+const ts = new THREE.Scene(); ts.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.6));
+const tl = new THREE.DirectionalLight(0xffffff, 1.8); tl.position.set(-3, 5, 4); ts.add(tl);
+const tc = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+async function makeThumb(k) {
+  if (thumbs[k]) return;
+  const [part, code] = k.split('|'); mats(code);
+  const g = new THREE.Group(); g.rotation.x = Math.PI; g.scale.setScalar(1 / 20);
+  g.add(new THREE.Mesh(GEO[part], MAT[code])); g.add(new THREE.LineSegments(EDGE[part], LMAT[code])); ts.add(g);
+  g.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2;
+  const d = r / Math.sin(THREE.MathUtils.degToRad(15)) * 1.05;
+  tc.position.set(c.x - d * 0.55, c.y + d * 0.55, c.z + d * 0.63); tc.lookAt(c);
+  tr.render(ts, tc); thumbs[k] = tr.domElement.toDataURL('image/png'); ts.remove(g);
+  window.__app.onThumb.forEach(f => f(k, thumbs[k]));
+}
+const keys = M.bom.filter(r => r.part !== '3811').map(r => r.part + '|' + r.ldcolor);
+for (const k of keys) { await makeThumb(k); await new Promise(r => setTimeout(r, 0)); }
+document.querySelectorAll('#callout img').forEach(i => i.src = thumbs[i.dataset.k] || '');
+// baseplate thumb: drawn swatch
+{ const cv = document.createElement('canvas'); cv.width = cv.height = 128; const x = cv.getContext('2d');
+  x.fillStyle = M.colors[2].hex; x.fillRect(8, 8, 112, 112); x.fillStyle = 'rgba(255,255,255,.22)';
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.beginPath(); x.arc(15 + i * 14, 15 + j * 14, 4.5, 0, 7); x.fill(); }
+  thumbs['3811|2'] = cv.toDataURL(); window.__app.onThumb.forEach(f => f('3811|2', thumbs['3811|2'])); }
+</script>
+</body>
+</html>
