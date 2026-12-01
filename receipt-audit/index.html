@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Audit</title>
+<meta name="description" content="Andrew Wang's credit card receipt audit: a Claude skill that checks card charges against receipt photos and e-receipts to catch fraud and wrong tips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6eee2,#1b140f);--ink:light-dark(#2a1c12,#f3e7d6);--soft:light-dark(#6a5444,#bba892);--panel:light-dark(#fffaf2,#251b14);--line:light-dark(#e3d3bd,#3b2d22);--or:light-dark(#f26a1f,#dd5f1b)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,16px) 64px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.back:hover{color:var(--or)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 16px;padding:0}
+.tags li{padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:500}
+h1{font-size:clamp(40px,6vw,64px);margin-bottom:16px}
+.lede{font-size:clamp(17px,1.6vw,19px);margin:0 0 22px;max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.cta:hover{background:var(--or);color:#2a1c12}
+.stage{background:var(--or);border-radius:24px;padding:clamp(24px,4vw,44px) 16px;display:grid;place-items:center}
+.slip{width:min(400px,100%);background:#fffdf8;color:#2a1c12;border-radius:6px 6px 0 0;padding:20px 20px 26px;font:13px/1.5 "IBM Plex Mono",ui-monospace,monospace;box-shadow:12px 14px 0 rgba(42,28,18,.22);position:relative;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.slip h3{font:600 14px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;text-align:center;margin-bottom:2px}
+.slip .sub{text-align:center;color:#7a5a42;margin-bottom:12px}
+.slip .big{border:2px solid #2a1c12;border-radius:4px;padding:8px 10px;text-align:center;font-weight:600;margin-bottom:12px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px dashed #d9c6a8}
+.ln b{font-weight:500}
+.ln .amt{white-space:nowrap;text-align:right}
+.ln .why{grid-column:1/-1;font-size:12px;color:#7a5a42}
+.pill{display:inline-block;padding:0 6px;border-radius:3px;font-size:11px;font-weight:600;margin-right:6px}
+.pill.ok{background:#e9dfcf}
+.pill.bad{background:#f26a1f;color:#2a1c12}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+section.band{margin-top:clamp(48px,7vw,88px)}
+section.band h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.steps b{display:block;font:600 18px/1.2 "Familjen Grotesk",system-ui,sans-serif;margin-bottom:6px}
+.steps span{font-size:15px;color:var(--soft)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.checks li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";flex:none;width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--or)}
+.get{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.get p{margin:0 0 16px;max-width:36em}
+.get ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.get .of{grid-column:1/-1;margin:0}
+.b2{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--or);color:#2a1c12;font-weight:600}
+.of{font-size:13px;color:var(--soft)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:860px){.top,.get{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps,.checks{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Andrew Wang</a>
+  <div class="top">
+    <div>
+      <ul class="tags"><li>Automation</li><li>Personal finance</li><li>Claude skill</li></ul>
+      <h1>Credit card receipt audit</h1>
+      <p class="lede">Every two weeks I check my card charges for fraud and make sure restaurant tips went through as I wrote them. This turns that chore into a Claude skill: it reads receipt photos and e-receipts, matches them to charges, and tells me only what needs a look.</p>
+      <a class="cta" href="#get">Get the skill <span aria-hidden="true">↓</span></a>
+    </div>
+    <div>
+      <div class="stage">
+        <div class="slip" role="img" aria-label="Sample audit report: 2 of 6 charges need attention">
+          <h3>RECEIPT AUDIT</h3>
+          <div class="sub">Nov 1 – Nov 30</div>
+          <div class="big">2 OF 6 CHARGES NEED A LOOK</div>
+          <div class="ln"><b><span class="pill bad">CHECK</span>Corner bistro</b><span class="amt">$180.00</span><span class="why">Receipt total $177.00 with tip. Charged $3.00 more.</span></div>
+          <div class="ln"><b><span class="pill bad">CHECK</span>Unknown digital svc</b><span class="amt">$1.00</span><span class="why">Tiny charge from a new merchant.</span></div>
+          <div class="ln"><b><span class="pill ok">OK</span>Pizza place</b><span class="amt">$42.18</span><span class="why">Matches receipt photo, tip included.</span></div>
+          <div class="ln"><b><span class="pill ok">OK</span>Online order</b><span class="amt">$64.99</span><span class="why">Matches e-receipt in email.</span></div>
+          <div class="ln"><b><span class="pill ok">OK</span>Streaming plan</b><span class="amt">$15.49</span><span class="why">Same as last month.</span></div>
+          <div class="ln"><b><span class="pill ok">OK</span>Burger counter</b><span class="amt">$21.30</span><span class="why">Matches receipt photo, tip included.</span></div>
+        </div>
+      </div>
+      <p class="note">Sample report with made-up charges</p>
+    </div>
+  </div>
+
+  <section class="band" aria-labelledby="howH">
+    <h2 id="howH">How it works</h2>
+    <ol class="steps">
+      <li><b>Snap the receipt</b><span>Photograph the final receipt after writing the tip. Online orders send an e-receipt by email.</span></li>
+      <li><b>Pull the charges</b><span>Claude gets your card transactions from a finance app like Monarch, or a CSV export from your bank.</span></li>
+      <li><b>Match them up</b><span>A small script pairs each receipt with a charge from the same merchant within a few days and compares totals.</span></li>
+      <li><b>Read one summary</b><span>The report leads with what needs a look. Optionally, Claude tags each charge in your finance app.</span></li>
+    </ol>
+  </section>
+
+  <section class="band" aria-labelledby="chkH">
+    <h2 id="chkH">What it catches</h2>
+    <ul class="checks">
+      <li>Tips charged differently from what you wrote on the receipt</li>
+      <li>The same charge posted twice</li>
+      <li>Tiny charges from unfamiliar merchants, a common sign of card testing</li>
+      <li>First-time merchants with no receipt to back them up</li>
+      <li>Amounts far above what a merchant usually charges you</li>
+      <li>Receipts that never turned into a charge, or landed on another card</li>
+    </ul>
+  </section>
+
+  <section class="band" id="get" aria-labelledby="getH">
+    <div class="get">
+      <div>
+        <h2 id="getH">Add it to your Claude</h2>
+        <p>Download the Receipt Audit skill and upload it to Claude. Then ask Claude to audit your cards. It only reads your accounts: it never changes transactions, contacts your bank or disputes charges.</p>
+        <button type="button" class="b2" id="dl">Download the skill (.zip)</button>
+        <p class="of" id="dlMsg" role="status" style="margin:10px 0 0"></p>
+      </div>
+      <ol>
+        <li>In Claude, open Customize, then Skills.</li>
+        <li>Click +, then Create skill, then Upload a skill, and choose the zip you downloaded.</li>
+        <li>Start a new chat, attach a few receipt photos, and say: Audit my credit card charges.</li>
+      </ol>
+      <p class="of">Skills need code execution (Create and edit files) turned on in Claude's settings. Connecting a finance app and your email lets Claude pull charges and e-receipts for you.</p>
+    </div>
+  </section>
+
+  <footer>Andrew Wang, builder and tinkerer in New York City.</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;
+  files.forEach(f=>{
+    const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,dir=f.name.endsWith('/');
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(38,dir?16:0,true);c.setUint32(42,off,true);
+    central.push(new Uint8Array(c.buffer),nm);
+    off+=30+nm.length+sz;
+  });
+  const cs=central.reduce((s,a)=>s+a.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(central,[new Uint8Array(e.buffer)]),{type:'application/zip'});
+}
+$('#dl').addEventListener('click',async()=>{
+  const msg=$('#dlMsg'),btn=$('#dl');msg.textContent='Preparing the download…';btn.disabled=true;
+  try{
+    const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer()}).then(b=>new Uint8Array(b));
+    const none=new Uint8Array(0);
+    const blob=makeZip([{name:'receipt-audit/',data:none},{name:'receipt-audit/SKILL.md',data:await get('skill/SKILL.md')},{name:'receipt-audit/scripts/',data:none},{name:'receipt-audit/scripts/match.py',data:await get('skill/scripts/match.py')}]);
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='receipt-audit.zip';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    msg.textContent='Downloaded receipt-audit.zip. Upload it in Claude under Customize, then Skills.';
+  }catch(err){msg.textContent="Couldn't build the download. Refresh the page and try again."}
+  btn.disabled=false;
+});
+}
+</script>
+</body>
+</html>
