@@ -88,7 +88,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 /* brick selection */
 #p-sel{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
-#p-sel.top{border-top:0;padding-top:0}
+#p-sel.sel-first{border-top:0;padding-top:0}
 .selhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .selhead h3{font-size:20px}
 .selhead button{min-height:36px;padding:0 12px;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
@@ -212,7 +212,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const money = v => '$' + v.toFixed(2);
  window.__app = { thumbs: {}, onThumb: [] };
- fetch('model.json').then(r => r.json()).then(M => {
+ fetch('model.json', { cache: 'no-cache' }).then(r => r.json()).then(M => {
   window.__app.M = M;
   const rows = M.bom;
   const total = rows.reduce((a, r) => a + r.qty * r.price, 0), qty = rows.reduce((a, r) => a + r.qty, 0);
@@ -384,7 +384,7 @@ function apply(prev) {
 let lastView = 'front';
 function setMode(m) {
   mode = m; $('#m-model').classList.toggle('on', m === 'model'); $('#m-steps').classList.toggle('on', m === 'steps');
-  $('#p-model').hidden = m !== 'model' || sel.size > 0; $('#p-sel')?.classList.toggle('top', m === 'model' && sel.size > 0); $('#p-steps').hidden = m !== 'steps';
+  $('#p-model').hidden = m !== 'model' || sel.size > 0; $('#p-sel')?.classList.toggle('sel-first', m === 'model' && sel.size > 0); $('#p-steps').hidden = m !== 'steps';
   if (m === 'model') { lastView = 'front'; view('front'); }
   apply(-1);
 }
@@ -467,7 +467,7 @@ apply(-1);
     $('#sel-help').textContent = n ? 'Click a brick again to unselect it. Click a name to turn the view to it.' : HELP_EMPTY;
     for (const id of ['#sel-clear', '#sel-list', '#sel-allw', '#sel-copy']) $(id).hidden = !n;
     $('#p-model').hidden = mode !== 'model' || n > 0;
-    box.classList.toggle('top', mode === 'model' && n > 0);
+    box.classList.toggle('sel-first', mode === 'model' && n > 0);
     chip.hidden = !n; chip.textContent = `${n} selected`; stage.classList.toggle('has-sel', n > 0);
     $('#sel-list').innerHTML = [...sel].map(i => {
       const p = P[i], k = p.part + '|' + p.code, nm = nameOf(i);
