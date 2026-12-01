@@ -7,7 +7,7 @@
 <meta name="description" content="Andrew Wang, a builder and tinkerer in New York City. Projects in mushroom growing and small tech tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday and personal: a maker's own site, warm and calm
    IDEA a workshop wall and workbench where each project sits as a real object
@@ -83,6 +83,15 @@ footer p{margin:0;color:#cdb9a2}
 @media(max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.grow{transform-box:fill-box;transform-origin:50% 50%;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}}
 @keyframes grow{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
+.slip{width:min(380px,100%);background:#fffdf8;color:#2a1c12;border-radius:6px 6px 0 0;padding:18px 18px 24px;font:13px/1.5 "IBM Plex Mono",ui-monospace,monospace;box-shadow:12px 14px 0 rgba(42,28,18,.22);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.slip .hd{text-align:center;font-weight:600;margin-bottom:10px}
+.slip .big{border:2px solid #2a1c12;border-radius:4px;padding:6px 10px;text-align:center;font-weight:600;margin-bottom:10px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-top:1px dashed #d9c6a8}
+.ln .amt{white-space:nowrap;text-align:right}
+.ln .why{grid-column:1/-1;font-size:12px;color:#7a5a42}
+.pill{display:inline-block;padding:0 6px;border-radius:3px;font-size:11px;font-weight:600;margin-right:6px;background:#e9dfcf}
+.pill.bad{background:#f26a1f}
+.proj .cta{margin-top:22px}
 </style>
 </head>
 <body>
@@ -92,6 +101,7 @@ footer p{margin:0;color:#cdb9a2}
     <ul>
       <li><a class="l" href="#mushrooms">Mushrooms</a></li>
       <li><a class="l" href="#perk-tracker">Perk Tracker</a></li>
+      <li><a class="l" href="#receipt-audit">Receipt Audit</a></li>
     </ul>
   </div>
 </nav>
@@ -156,6 +166,34 @@ footer p{margin:0;color:#cdb9a2}
           </div>
         </div>
         <p class="note">Sample screen with made-up cards and perks</p>
+      </div>
+    </article>
+
+    <article class="proj" id="receipt-audit">
+      <div>
+        <ul class="tags"><li>Automation</li><li>Claude skill</li></ul>
+        <h3>Credit card receipt audit</h3>
+        <p>A Claude skill that checks my card charges every two weeks. It reads receipt photos and e-receipts, matches them to charges, and flags wrong tips, duplicate charges and possible fraud.</p>
+        <ul class="pts">
+          <li>Reads handwritten tips straight from receipt photos</li>
+          <li>Cross-checks email receipts for online orders</li>
+          <li>Tags each charge in my finance app as verified or flagged</li>
+        </ul>
+        <a class="cta" href="receipt-audit/">See how it works <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pic">
+        <div class="stage">
+          <div class="slip" role="img" aria-label="Sample audit report: 2 of 5 charges need a look">
+            <div class="hd">RECEIPT AUDIT · NOV 1–30</div>
+            <div class="big">2 OF 5 CHARGES NEED A LOOK</div>
+            <div class="ln"><span><span class="pill bad">CHECK</span>Corner bistro</span><span class="amt">$180.00</span><span class="why">Receipt says $177.00 with tip</span></div>
+            <div class="ln"><span><span class="pill bad">CHECK</span>Unknown digital svc</span><span class="amt">$1.00</span><span class="why">Tiny charge, new merchant</span></div>
+            <div class="ln"><span><span class="pill">OK</span>Pizza place</span><span class="amt">$42.18</span><span class="why">Matches receipt photo</span></div>
+            <div class="ln"><span><span class="pill">OK</span>Online order</span><span class="amt">$64.99</span><span class="why">Matches e-receipt</span></div>
+            <div class="ln"><span><span class="pill">OK</span>Streaming plan</span><span class="amt">$15.49</span><span class="why">Same as last month</span></div>
+          </div>
+        </div>
+        <p class="note">Sample report with made-up charges</p>
       </div>
     </article>
   </div>
