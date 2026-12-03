@@ -95,6 +95,16 @@ footer p{margin:0;color:#cdb9a2}
 .pill.bad{background:#f26a1f}
 .proj .cta{margin-top:22px}
 .stage img{display:block;width:100%;height:auto;max-width:600px}
+.ulist{width:min(380px,100%);background:#fffdf8;color:#2a1c12;border-radius:16px;box-shadow:12px 14px 0 rgba(42,28,18,.22);overflow:hidden}
+.ulist .hd{padding:14px 18px 10px;border-bottom:1px solid #eddcc6;font:700 19px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+.ulist .r{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 18px;border-bottom:1px solid #f0e2cf;font-size:14px}
+.ulist .r i{width:16px;height:16px;border-radius:4px;border:2px solid #bba791}
+.ulist .r.on{background:#fff1e4}
+.ulist .r.on i{border-color:#f26a1f;background:#f26a1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.ulist .r b{font-weight:600}
+.ulist .r span:last-child{color:#7a5a42;font-size:13px;white-space:nowrap}
+.ulist .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 18px;background:#f6eee2;font-size:13px;color:#7a5a42}
+.ulist .ft b{padding:7px 14px;border-radius:999px;background:#2a1c12;color:#fffaf2;font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -106,6 +116,7 @@ footer p{margin:0;color:#cdb9a2}
       <li><a class="l" href="#perk-tracker">Perk Tracker</a></li>
       <li><a class="l" href="#receipt-audit">Receipt Audit</a></li>
       <li><a class="l" href="#lego-house">LEGO House</a></li>
+      <li><a class="l" href="#inbox-unsubscribe">Unsubscribe</a></li>
     </ul>
   </div>
 </nav>
@@ -218,6 +229,33 @@ footer p{margin:0;color:#cdb9a2}
           <img src="lego-house/preview.webp" width="1200" height="731" loading="lazy" alt="LEGO model of a tan-brick Tudor house with dark grey roofs, a tall brick chimney, a bay-window gable and a front walk on a green baseplate">
         </div>
         <p class="note">Rendered from the actual LEGO parts list</p>
+      </div>
+    </article>
+
+    <article class="proj" id="inbox-unsubscribe">
+      <div>
+        <ul class="tags"><li>Automation</li><li>Email</li><li>Claude skill</li></ul>
+        <h3>Inbox unsubscribe</h3>
+        <p>Twice a week, Claude scans my Gmail and Outlook and lists the newsletters and promos worth dropping. I check off the ones I don't want and press one button. Claude unsubscribes through each sender's own link and archives their old mail.</p>
+        <ul class="pts">
+          <li>Scans both inboxes every Monday and Thursday</li>
+          <li>Skips receipts, bank alerts and real people</li>
+          <li>Archives old mail, never deletes it</li>
+        </ul>
+        <a class="cta" href="inbox-unsubscribe/">See how it works <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pic">
+        <div class="stage">
+          <div class="ulist" role="img" aria-label="Sample unsubscribe checklist with two of four senders checked">
+            <div class="hd">Unsubscribe list</div>
+            <div class="r on"><i></i><b>Daily Deals Digest</b><span>22 / 30 days</span></div>
+            <div class="r on"><i></i><b>Weekend Event Picks</b><span>9 / 30 days</span></div>
+            <div class="r"><i></i><b>Gear Shop</b><span>6 / 30 days</span></div>
+            <div class="r"><i></i><b>Museum Membership</b><span>3 / 30 days</span></div>
+            <div class="ft"><span>2 checked</span><b>Run and unsubscribe</b></div>
+          </div>
+        </div>
+        <p class="note">Sample list with made-up senders</p>
       </div>
     </article>
   </div>
