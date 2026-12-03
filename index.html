@@ -24,14 +24,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-a:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
 nav.band{padding-block:18px}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .mark{display:flex;align-items:center;gap:10px;min-height:44px;font:700 20px/1 "Familjen Grotesk",system-ui,sans-serif;color:var(--ink);text-decoration:none}
 .mark i{width:14px;height:14px;border-radius:50%;background:var(--or)}
 nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
-nav a.l{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
-nav a.l:hover{background:var(--panel)}
+nav .l{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 16px/1 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;cursor:pointer}
+nav .l:hover,nav .l[aria-expanded=true]{background:var(--panel)}
+nav .l svg{width:12px;height:12px;transition:transform .2s}
+nav .l[aria-expanded=true] svg{transform:rotate(180deg)}
+nav .wrap,nav .dd{position:relative}
+nav ul.sub{position:absolute;top:calc(100% + 8px);left:0;z-index:20;flex-direction:column;flex-wrap:nowrap;gap:2px;width:max-content;min-width:250px;padding:8px;border:1px solid var(--line);border-radius:20px;background:var(--bg);box-shadow:0 18px 40px -16px rgba(42,28,18,.4)}
+nav ul.sub[hidden]{display:none}
+nav .sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+nav .dd:last-child .sub{left:auto;right:0}
+nav .sub a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500}
+nav .sub a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--or)}
+nav .sub a:hover{background:var(--panel)}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;padding-top:clamp(8px,2vw,28px)}
 .intro h1{font-size:clamp(60px,10.5vw,136px);font-weight:700;line-height:.92;letter-spacing:-.035em}
 .intro p{font-size:clamp(17px,1.6vw,20px);line-height:1.55;margin:0;max-width:34em}
@@ -81,7 +91,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:baseline;fle
 footer b{font:700 24px/1.1 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
 footer p{margin:0;color:#cdb9a2}
 @media(min-width:761px){.proj.flip .pic{order:-1}}
-@media(max-width:760px){.intro,.proj,.proj.flip{grid-template-columns:minmax(0,1fr)}.intro{align-items:start}}
+@media(max-width:760px){.intro,.proj,.proj.flip{grid-template-columns:minmax(0,1fr)}.intro{align-items:start}nav .dd{position:static}nav .dd .sub,nav .dd:last-child .sub{left:0;right:0;width:auto;min-width:0}}
 @media(max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.grow{transform-box:fill-box;transform-origin:50% 50%;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}}
 @keyframes grow{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
@@ -112,11 +122,21 @@ footer p{margin:0;color:#cdb9a2}
   <div class="wrap">
     <a class="mark" href="#top"><i></i>Andrew Wang</a>
     <ul>
-      <li><a class="l" href="#mushrooms">Mushrooms</a></li>
-      <li><a class="l" href="#perk-tracker">Perk Tracker</a></li>
-      <li><a class="l" href="#receipt-audit">Receipt Audit</a></li>
-      <li><a class="l" href="#lego-house">LEGO House</a></li>
-      <li><a class="l" href="#inbox-unsubscribe">Unsubscribe</a></li>
+      <li class="dd">
+        <button class="l" type="button" aria-expanded="false" aria-controls="nav-tech">Tech Projects<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="sub" id="nav-tech" hidden>
+          <li><a href="#perk-tracker">Credit Card Perk Tracker</a></li>
+          <li><a href="#receipt-audit">Receipt Audit</a></li>
+          <li><a href="#inbox-unsubscribe">Inbox Unsubscribe Tool</a></li>
+        </ul>
+      </li>
+      <li class="dd">
+        <button class="l" type="button" aria-expanded="false" aria-controls="nav-hands">Hands-on Projects<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="sub" id="nav-hands" hidden>
+          <li><a href="#mushrooms">Mushrooms</a></li>
+          <li><a href="#lego-house">LEGO House</a></li>
+        </ul>
+      </li>
     </ul>
   </div>
 </nav>
@@ -269,6 +289,24 @@ footer p{margin:0;color:#cdb9a2}
 </footer>
 
 <script>
+/* nav dropdowns: click or tap to open, hover with a mouse, Escape or click away to close */
+{
+const dds=[...document.querySelectorAll('nav .dd')];
+const btn=dd=>dd.querySelector('button');
+const isOpen=dd=>btn(dd).getAttribute('aria-expanded')==='true';
+const set=(dd,on)=>{btn(dd).setAttribute('aria-expanded',on);dd.querySelector('.sub').hidden=!on};
+const closeAll=keep=>dds.forEach(d=>d!==keep&&set(d,false));
+const mouse=matchMedia('(hover:hover) and (pointer:fine)');
+dds.forEach(dd=>{
+  btn(dd).addEventListener('click',e=>{const on=(e.pointerType==='mouse'&&mouse.matches)||!isOpen(dd);closeAll(dd);set(dd,on)});
+  dd.addEventListener('mouseenter',()=>{if(mouse.matches){closeAll(dd);set(dd,true)}});
+  dd.addEventListener('mouseleave',()=>{if(mouse.matches)set(dd,false)});
+  dd.addEventListener('focusout',e=>{if(e.relatedTarget&&!dd.contains(e.relatedTarget))set(dd,false)});
+  dd.querySelectorAll('.sub a').forEach(a=>a.addEventListener('click',()=>set(dd,false)));
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('nav .dd'))closeAll()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=dds.find(isOpen);if(o){set(o,false);btn(o).focus()}});
+}
 {
 let s=11;
 const r=()=>(s=s*16807%2147483647)/2147483647;
