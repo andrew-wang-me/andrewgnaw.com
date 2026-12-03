@@ -115,6 +115,12 @@ footer p{margin:0;color:#cdb9a2}
 .ulist .r span:last-child{color:#7a5a42;font-size:13px;white-space:nowrap}
 .ulist .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 18px;background:#f6eee2;font-size:13px;color:#7a5a42}
 .ulist .ft b{padding:7px 14px;border-radius:999px;background:#2a1c12;color:#fffaf2;font-weight:600;white-space:nowrap}
+.clist .hd small{display:block;margin-top:3px;font:500 13px/1.4 Inter,system-ui,sans-serif;color:#7a5a42}
+.clist .r b small{display:block;font-weight:400;font-size:12px;line-height:1.4;color:#7a5a42}
+.clist .r.q i{border-radius:50%;border-color:#f26a1f}
+.clist .r.q span:last-child{color:#c4500f;font-weight:600}
+.clist .r.paid i{border:0;border-radius:50%;background:#bba791}
+.clist .r.paid span:last-child{color:#2a1c12;font-weight:600}
 </style>
 </head>
 <body>
@@ -128,6 +134,7 @@ footer p{margin:0;color:#cdb9a2}
           <li><a href="#perk-tracker">Credit Card Perk Tracker</a></li>
           <li><a href="#receipt-audit">Credit Card and Receipt Auditor</a></li>
           <li><a href="#inbox-unsubscribe">Email Batch Unsubscribe Tool</a></li>
+          <li><a href="#class-action-automator">Class Action Automator</a></li>
         </ul>
       </li>
       <li class="dd">
@@ -276,6 +283,33 @@ footer p{margin:0;color:#cdb9a2}
           </div>
         </div>
         <p class="note">Sample list with made-up senders</p>
+      </div>
+    </article>
+
+    <article class="proj flip" id="class-action-automator">
+      <div>
+        <ul class="tags"><li>Automation</li><li>Email</li><li>Claude skill</li></ul>
+        <h3>Class Action Automator</h3>
+        <p>Class action settlements pay small amounts that add up, but finding the ones I qualify for and filling in the forms takes time. Claude finds them in my email and on the web, asks me a quick yes or no when it isn't sure, and files the ones I check with one button.</p>
+        <ul class="pts">
+          <li>Weekly scan of my Gmail, Outlook and open-settlement lists</li>
+          <li>Fills in claim forms in Chrome and stops at CAPTCHAs for me</li>
+          <li>Tracks every payout, plus my time and what it earned per hour</li>
+        </ul>
+        <a class="cta" href="class-action-automator/">See how it works <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pic">
+        <div class="stage">
+          <div class="ulist clist" role="img" aria-label="Sample class action list: two claims checked and ready to file, one yes-or-no question, and a recent payout">
+            <div class="hd">Class actions<small>$1,284 this year · $212 an hour</small></div>
+            <div class="r on"><i></i><b>Streaming video privacy<small>No proof needed · closes Jan 12</small></b><span>~$25</span></div>
+            <div class="r on"><i></i><b>Smart speaker recordings<small>Notice in your inbox · closes Feb 3</small></b><span>~$40</span></div>
+            <div class="r q"><i></i><b>Concert ticket fees<small>Bought tickets online since 2022? Yes or no</small></b><span>Ask</span></div>
+            <div class="r paid"><i></i><b>Retailer data breach<small>Paid by Venmo, Nov 30</small></b><span>$48.20</span></div>
+            <div class="ft"><span>2 checked</span><b>File 2 claims</b></div>
+          </div>
+        </div>
+        <p class="note">Sample list with made-up claims</p>
       </div>
     </article>
   </div>
