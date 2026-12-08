@@ -108,8 +108,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       <div class="stage">
         <div class="list" id="demo">
           <div class="hd"><b>Class actions</b><span>Last scan Wednesday · both inboxes and the web</span></div>
-          <div class="money"><div id="cYtd"><b id="mYtd">$1,284</b><span>This year</span></div><div id="cAll"><b id="mAll">$3,910</b><span>All-time</span></div><div id="cRate"><b id="mRate">$212</b><span>Per hour</span><em id="mWas"></em></div></div>
-          <div class="calc" id="calc" aria-live="polite">$3,910 received ÷ 18 h 26 min of my time = <b>$212 an hour</b></div>
+          <div class="money"><div id="cYtd"><b id="mYtd">$1,050</b><span>This year</span></div><div id="cAll"><b id="mAll">$2,600</b><span>All-time</span></div><div id="cRate"><b id="mRate">$200</b><span>Per hour</span><em id="mWas"></em></div></div>
+          <div class="calc" id="calc" aria-live="polite">$2,600 received ÷ 13 h 0 min of my time = <b>$200 an hour</b></div>
           <div id="rows"></div>
           <div class="foot"><span id="sel" role="status">Nothing checked</span><button type="button" class="go" id="go" disabled>File claims</button></div>
         </div>
@@ -173,7 +173,7 @@ const data=[
   {n:"Concert ticket fees",q:"Bought concert tickets online since 2022?",s:"You said yes · closes Mar 1",a:"~$15",pay:14.60},
   {n:"Pharmacy app tracking",s:"Your account emails match · closes Dec 29",a:"~$10",pay:9.75,captcha:true}
 ];
-const START={ytd:1284,all:3910,min:1106};
+const START={ytd:1050,all:2600,min:780};
 let st,m,phase,was,gain;
 const conf=i=>'C-'+(48213+i*731);
 const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
